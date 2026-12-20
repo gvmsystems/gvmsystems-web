@@ -4,11 +4,10 @@ HTML static (fără JavaScript, build cu Vite), găzduit pe Cloudflare Pages (pr
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173 (doar Vite, fără functions/)
-
-# Ca în producție, cu functions/_middleware.js (redirect www/pages.dev → gvmsystems.com):
-npm run build && npx wrangler pages dev dist   # http://localhost:8788
+npm run dev      # http://localhost:5173
 ```
+
+Redirect-urile `www.gvmsystems.com` și `gvmsystems.pages.dev` → `https://gvmsystems.com` (301) sunt Bulk Redirects la nivel de cont Cloudflare (lista `gvmsystems_canonical`), nu cod în proiect.
 
 Secrete necesare în GitHub (Settings → Secrets and variables → Actions):
 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
