@@ -1,10 +1,13 @@
 # GVM SYSTEMS SRL — site
 
-React + Vite, găzduit pe Cloudflare Pages (proiect `gvmsystems`). Push pe `main` → deploy automat (GitHub Actions).
+HTML static (fără JavaScript, build cu Vite), găzduit pe Cloudflare Pages (proiect `gvmsystems`). Push pe `main` → deploy automat (GitHub Actions).
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173 (doar Vite, fără functions/)
+
+# Ca în producție, cu functions/_middleware.js (redirect www/pages.dev → gvmsystems.com):
+npm run build && npx wrangler pages dev dist   # http://localhost:8788
 ```
 
 Secrete necesare în GitHub (Settings → Secrets and variables → Actions):
